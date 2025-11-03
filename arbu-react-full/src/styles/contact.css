@@ -1,0 +1,540 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-blue-dark: #1a3a6d;
+  --primary-blue-light: #2a5298;
+  --accent-gold: #d4af37;
+  --accent-gold-light: #e6c97a;
+  --text-dark: #333;
+  --text-medium: #4a5568;
+  --text-light: #718096;
+  --background-light: #f8f9fa;
+  --background-white: #ffffff;
+  --border-light: #e2e8f0;
+  --border-medium: #cbd5e0;
+  --shadow-light: rgba(0, 0, 0, 0.05);
+  --shadow-medium: rgba(0, 0, 0, 0.1);
+  --shadow-dark: rgba(0, 0, 0, 0.15);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================ */
+/* BREADCRUMB - RASM VA RANG TENG! */
+/* ============================================ */
+.map-container { 
+width: 100%;
+}
+
+.breadcrumb-section {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.breadcrumb-section img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.breadcrumb-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(12, 60, 120, 0.7);
+  z-index: 2;
+}
+
+.breadcrumb-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--background-white);
+  z-index: 3;
+  width: 100%;
+  padding: 0 2rem;
+}
+
+.breadcrumb-content h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.8);
+  line-height: 1.2;
+}
+
+.breadcrumb {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb a {
+  color: var(--background-white);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: clamp(14px, 2vw, 18px);
+  transition: all 0.3s ease;
+}
+
+.breadcrumb a:hover {
+  color: var(--accent-gold);
+}
+
+.breadcrumb li {
+  color: var(--background-white);
+  font-size: clamp(14px, 2vw, 18px);
+}
+
+.breadcrumb li::after {
+  content: "/";
+  color: var(--background-white);
+  margin: 0 8px;
+  font-weight: bold;
+}
+
+.breadcrumb li:last-child::after {
+  content: "";
+}
+
+/* ============================================ */
+/* CONTACT SECTION */
+/* ============================================ */
+
+.contact-section {
+  padding: 4rem 0;
+  background-color: var(--background-light);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #c9a02c 100%);
+  color: var(--primary-blue-dark);
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 6px rgba(212, 175, 55, 0.25);
+}
+
+.badge-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary-blue-dark);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.section-description {
+  font-size: 1.125rem;
+  color: var(--text-medium);
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+/* ============================================ */
+/* FORM STYLES */
+/* ============================================ */
+
+.form-container {
+  background-color: var(--background-white);
+  border-radius: 1rem;
+  box-shadow: 0 10px 15px -3px var(--shadow-light), 0 4px 6px -2px var(--shadow-light);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.form-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px var(--shadow-medium), 0 10px 10px -5px var(--shadow-light);
+}
+
+.card-header {
+  background: linear-gradient(135deg, var(--primary-blue-dark) 0%, var(--primary-blue-light) 100%);
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.card-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.form-body {
+  padding: 2rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border-light);
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  transition: var(--transition);
+  background-color: var(--background-white);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-blue-light);
+  box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+}
+
+.form-control::placeholder {
+  color: var(--text-light);
+}
+
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #c9a02c 100%);
+  color: var(--primary-blue-dark);
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  box-shadow: 0 4px 6px rgba(212, 175, 55, 0.25);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(212, 175, 55, 0.35);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ============================================ */
+/* INFO CARDS */
+/* ============================================ */
+
+.info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.info-card {
+  background-color: var(--background-white);
+  border-radius: 1rem;
+  box-shadow: 0 10px 15px -3px var(--shadow-light), 0 4px 6px -2px var(--shadow-light);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px var(--shadow-medium), 0 10px 10px -5px var(--shadow-light);
+}
+
+.info-card .card-header {
+  background: linear-gradient(135deg, var(--primary-blue-dark) 0%, var(--primary-blue-light) 100%);
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.info-card .card-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.info-card .card-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.info-card .card-body {
+  padding: 1.5rem;
+}
+
+.info-card .card-text {
+  color: var(--text-medium);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.info-card .card-text strong {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--background-white);
+  color: var(--primary-blue-dark);
+  border: 2px solid var(--primary-blue-light);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  box-shadow: 0 2px 4px var(--shadow-light);
+}
+
+.card-link:hover {
+  background: linear-gradient(135deg, var(--primary-blue-light) 0%, var(--primary-blue-dark) 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-medium);
+}
+
+.link-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ============================================ */
+/* RESPONSIVE DESIGN */
+/* ============================================ */
+
+@media (max-width: 1024px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .breadcrumb-section {
+    height: 500px;
+  }
+  
+  .breadcrumb-content h1 {
+    margin-bottom: 1.5rem;
+  }
+  
+  .breadcrumb {
+    gap: 8px;
+  }
+  
+  .breadcrumb li::after {
+    margin: 0 6px;
+  }
+  
+  .contact-section {
+    padding: 3rem 0;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .section-title {
+    font-size: 1.75rem;
+  }
+  
+  .section-description {
+    font-size: 1rem;
+  }
+  
+  .form-body {
+    padding: 1.5rem;
+  }
+  
+  .card-header {
+    padding: 1.25rem;
+  }
+  
+  .info-card .card-header {
+    padding: 1.25rem;
+  }
+  
+  .info-card .card-body {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .breadcrumb-section {
+    height: 400px;
+  }
+  
+  .breadcrumb-content {
+    padding: 0 1rem;
+  }
+  
+  .breadcrumb-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1.2rem;
+  }
+  
+  .breadcrumb {
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  
+  .breadcrumb li {
+    font-size: 16px;
+  }
+  
+  .breadcrumb li::after {
+    margin: 0 4px;
+  }
+  
+  .contact-section {
+    padding: 2rem 0;
+  }
+  
+  .badge {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.8rem;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .card-title {
+    font-size: 1.25rem;
+  }
+  
+  .info-card .card-title {
+    font-size: 1.125rem;
+  }
+  
+  .submit-btn {
+    font-size: 1rem;
+    padding: 0.875rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .breadcrumb-section {
+    height: 350px;
+  }
+  
+  .breadcrumb-content h1 {
+    font-size: 2rem;
+  }
+  
+  .breadcrumb {
+    gap: 4px;
+  }
+  
+  .breadcrumb li {
+    font-size: 14px;
+  }
+  
+  .form-body {
+    padding: 1.25rem;
+  }
+  
+  .card-header {
+    padding: 1rem;
+  }
+  
+  .info-card .card-header {
+    padding: 1rem;
+  }
+  
+  .info-card .card-body {
+    padding: 1rem;
+  }
+}
